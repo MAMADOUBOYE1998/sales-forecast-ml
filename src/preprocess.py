@@ -53,6 +53,7 @@ def add_lag_features(df: pd.DataFrame, lags: list = None,
     df["product_encoded"] = le.fit_transform(df["product"])
 
     df = df.dropna().reset_index(drop=True)
+    df = df.sort_values(["product", "date"]).reset_index(drop=True)
     return df, le
 
 
